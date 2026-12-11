@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shashank Poojar B K | Portfolio</title>
+  <meta name="description" content="Portfolio of Shashank Poojar B K, B.Tech CSE (IoT, Cybersecurity & Blockchain) student at REVA University. Aspiring full-stack developer and ethical hacker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a1120;
+      --bg2: #111c32;
+      --card: #16233d;
+      --border: #233559;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent2: #6366f1;
+      --accent-hover: #06b6d4;
+      --tint: rgba(34, 211, 238, 0.12);
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f5f8fc;
+      --bg2: #ffffff;
+      --card: #ffffff;
+      --border: #d9e2ef;
+      --text: #0b1730;
+      --muted: #52627d;
+      --accent: #0891b2;
+      --accent2: #4f46e5;
+      --accent-hover: #0e7490;
+      --tint: rgba(8, 145, 178, 0.1);
+      --shadow: 0 10px 30px rgba(20, 40, 80, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* Scroll progress */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 2000;
+    }
+
+    /* Background glow */
+    .glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(600px 400px at 85% 8%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(500px 400px at 5% 40%, rgba(99, 102, 241, 0.10), transparent 60%);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 1.4rem; align-items: center; }
+    nav a.link { color: var(--muted); text-decoration: none; font-size: 0.93rem; font-weight: 500; transition: color 0.2s; }
+    nav a.link:hover, nav a.link.active { color: var(--accent); }
+    .theme-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); transform: rotate(15deg); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.1rem; cursor: pointer; }
+
+    main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4.5rem 0 1rem; }
+
+    /* Hero */
+    .hero { padding: 5rem 0 3rem; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 3rem; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--tint); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .typing { margin-top: 1rem; font-size: 1.25rem; color: var(--muted); min-height: 2rem; font-weight: 500; }
+    .typing b { color: var(--accent); font-weight: 600; }
+    .cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--accent); margin-left: 3px; vertical-align: middle; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero p.lead { margin-top: 1.2rem; color: var(--muted); max-width: 540px; font-size: 1.05rem; }
+    .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; justify-content: center;
+      background: var(--accent); color: #04121f; font-weight: 700; font-size: 0.93rem;
+      padding: 0.75rem 1.35rem; border-radius: 10px; text-decoration: none; border: 1px solid var(--accent);
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; }
+    .btn.small { padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+    .socials { display: flex; gap: 0.7rem; margin-top: 1.6rem; flex-wrap: wrap; }
+    .social {
+      display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.45rem 0.85rem; border-radius: 9px; font-size: 0.85rem; font-weight: 500; transition: all 0.2s;
+    }
+    .social:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .social svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* Terminal card */
+    .terminal {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+      overflow: hidden; font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+    }
+    .term-bar { display: flex; gap: 6px; padding: 0.7rem 1rem; background: var(--card); border-bottom: 1px solid var(--border); align-items: center; }
+    .term-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .term-bar i:nth-child(1) { background: #ef4444; } .term-bar i:nth-child(2) { background: #f59e0b; } .term-bar i:nth-child(3) { background: #22c55e; }
+    .term-bar span { margin-left: 0.6rem; color: var(--muted); font-size: 0.75rem; }
+    .term-body { padding: 1.1rem 1.2rem; line-height: 1.9; }
+    .k { color: #c084fc; } .s { color: #4ade80; } .c { color: var(--muted); } .a { color: var(--accent); }
+    [data-theme="light"] .k { color: #7c3aed; } [data-theme="light"] .s { color: #15803d; }
+
+    /* Section title */
+    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.75rem; }
+    .section-title::before { content: ""; width: 5px; height: 1.6rem; background: var(--accent); border-radius: 3px; }
+    .section-sub { color: var(--muted); margin: 0 0 1.8rem 1.1rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; }
+    .panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.7rem; }
+    .panel p + p { margin-top: 0.9rem; }
+    .panel p { color: var(--muted); }
+    .panel p strong { color: var(--text); }
+    .facts { list-style: none; display: grid; gap: 0.9rem; }
+    .facts li { display: flex; gap: 0.8rem; align-items: flex-start; }
+    .facts .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--tint); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; font-size: 1rem; }
+    .facts small { color: var(--muted); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .facts span { font-weight: 600; font-size: 0.95rem; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem; text-align: center; }
+    .stat b { display: block; font-size: 1.7rem; color: var(--accent); font-weight: 800; }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+
+    /* Projects */
+    .featured {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 1.6rem; transition: border-color 0.2s;
+    }
+    .featured:hover { border-color: var(--accent); }
+    .feat-body { padding: 2rem; }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.5rem; }
+    .feat-body h3 { font-size: 1.6rem; margin-bottom: 0.7rem; }
+    .feat-body p { color: var(--muted); margin-bottom: 1.1rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; }
+    .chip { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; background: var(--tint); color: var(--accent); padding: 0.25rem 0.65rem; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .feat-visual {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--bg2)), color-mix(in srgb, var(--accent2) 22%, var(--bg2)));
+      display: grid; place-items: center; padding: 2rem; min-height: 280px; position: relative;
+    }
+    .quiz-mock { width: min(310px, 100%); background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem; box-shadow: var(--shadow); }
+    .quiz-mock .q { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.8rem; }
+    .quiz-mock .opt { border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.82rem; margin-bottom: 0.5rem; color: var(--muted); }
+    .quiz-mock .opt.right { border-color: #22c55e; color: #22c55e; background: rgba(34,197,94,0.1); }
+    .quiz-mock .meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .bar { height: 5px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 0.9rem; }
+    .bar i { display: block; height: 100%; width: 60%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; transition: transform 0.2s, border-color 0.2s;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .project-card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; line-height: 1.35; }
+    .project-card p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .skill-group { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    .skill-group h3 { font-size: 1rem; margin-bottom: 0.9rem; display: flex; gap: 0.5rem; align-items: center; }
+    .skill-group h3 em { font-style: normal; color: var(--accent); }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-badge { background: var(--card); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 500; transition: all 0.2s; }
+    .skill-badge:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* Coding profiles */
+    .profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .profile {
+      display: block; text-decoration: none; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem; transition: all 0.2s;
+    }
+    .profile:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .profile h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .profile p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .profile span { color: var(--accent); font-weight: 600; font-size: 0.88rem; }
+
+    /* Goal */
+    .goal {
+      background: linear-gradient(135deg, var(--bg2), var(--card)); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 14px; padding: 2rem; font-size: 1.1rem;
+    }
+    .goal .steps { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .goal .steps span { background: var(--tint); color: var(--accent); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; }
+    .contact-list { display: grid; gap: 0.9rem; }
+    .contact-item {
+      display: flex; gap: 0.9rem; align-items: center; text-decoration: none; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; transition: all 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-item .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--tint); color: var(--accent); display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item small { display: block; color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-item b { font-size: 0.95rem; word-break: break-all; }
+    form { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.6rem; display: grid; gap: 0.9rem; }
+    form label { font-size: 0.82rem; color: var(--muted); font-weight: 600; display: grid; gap: 0.35rem; }
+    form input, form textarea {
+      background: var(--card); border: 1px solid var(--border); border-radius: 9px; color: var(--text);
+      padding: 0.7rem 0.85rem; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    form input:focus, form textarea:focus { border-color: var(--accent); }
+    form textarea { resize: vertical; min-height: 110px; }
+
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--border); text-align: center; padding: 1.8rem 1.5rem; color: var(--muted); font-size: 0.88rem; margin-top: 4.5rem; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* Back to top */
+    #top { position: fixed; right: 1.2rem; bottom: 1.2rem; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--accent); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.2s; z-index: 900; }
+    #top.show { opacity: 1; pointer-events: auto; }
+    #top:hover { transform: translateY(-3px); }
+
+    @media (max-width: 960px) {
+      .hero, .about-grid, .featured, .contact-grid { grid-template-columns: 1fr; }
+      .projects-grid, .skills-grid, .profiles { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .menu-btn { display: block; }
+      nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: 1rem; align-items: flex-start; }
+      nav ul.open { display: flex; }
+      .nav { position: relative; }
+      .projects-grid, .skills-grid, .profiles { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div class="glow"></div>
+
+  <header>
+    <div class="nav">
+      <a href="#home" class="brand">Shashank<span>.dev</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul id="menu">
+          <li><a class="link" href="#about">About</a></li>
+          <li><a class="link" href="#projects">Projects</a></li>
+          <li><a class="link" href="#skills">Skills</a></li>
+          <li><a class="link" href="#profiles">Coding</a></li>
+          <li><a class="link" href="#goal">Goal</a></li>
+          <li><a class="link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:.6rem">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <span class="badge"><span class="dot"></span> Open to internships &amp; collaborations</span>
+        <h1>Hi, I'm <span class="grad">Shashank Poojar B K</span></h1>
+        <div class="typing">I am a <b id="typed"></b><span class="cursor"></span></div>
+        <p class="lead">
+          B.Tech CSE (IoT, Cybersecurity &amp; Blockchain) student at REVA University, Bengaluru. I build practical full-stack web apps and I'm learning to secure them.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects →</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://github.com/ShashankSPR21-ai" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+          <a class="social" href="https://www.linkedin.com/in/shashank-poojar-bk-k" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+          <a class="social" href="https://leetcode.com/u/shashankspr21-ai/" target="_blank" rel="noopener noreferrer">⚡ LeetCode</a>
+          <a class="social" href="https://www.hackerrank.com/profile/shashushashank_1" target="_blank" rel="noopener noreferrer">🟩 HackerRank</a>
+          <a class="social" href="mailto:shashushashank.sp.21@gmail.com">✉ Email</a>
+        </div>
+      </div>
+
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>shashank.js</span></div>
+        <div class="term-body">
+<span class="k">const</span> <span class="a">shashank</span> = {<br>
+&nbsp;&nbsp;role: <span class="s">"Full-Stack Developer in the making"</span>,<br>
+&nbsp;&nbsp;college: <span class="s">"REVA University"</span>,<br>
+&nbsp;&nbsp;branch: <span class="s">"CSE (IoT, Cyber &amp; Blockchain)"</span>,<br>
+&nbsp;&nbsp;focus: [<span class="s">"Web"</span>, <span class="s">"Security"</span>, <span class="s">"DSA"</span>],<br>
+&nbsp;&nbsp;goal: <span class="s">"Secure full-stack engineer"</span>,<br>
+&nbsp;&nbsp;learning: <span class="k">true</span><br>
+};
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">A little bit about who I am and what I'm working towards.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <p>
+            I'm <strong>Shashank Poojar B K</strong>, a 2nd-year B.Tech student specializing in <strong>Computer Science and Engineering (IoT, Cybersecurity &amp; Blockchain)</strong>. I enjoy turning ideas into working full-stack web applications and understanding how modern software systems can be broken and protected.
+          </p>
+          <p>
+            Through coursework and hands-on projects, I focus on writing clean code, using Git and GitHub like a professional, and building strong problem-solving fundamentals through regular practice on LeetCode and HackerRank.
+          </p>
+          <p>
+            My latest project, <strong>Quizmania</strong>, is an AI-powered notes-to-quiz generator, built with a team for my Portfolio Building course.
+          </p>
+        </div>
+        <div class="panel">
+          <ul class="facts">
+            <li><div class="ic">🎓</div><div><small>Education</small><span>B.Tech CSE, REVA University</span></div></li>
+            <li><div class="ic">📍</div><div><small>Location</small><span>Bengaluru, Karnataka, India</span></div></li>
+            <li><div class="ic">🛡️</div><div><small>Specialization</small><span>IoT, Cybersecurity &amp; Blockchain</span></div></li>
+            <li><div class="ic">📅</div><div><small>Current</small><span>3rd Semester (2026–27)</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="3">0</b><span>Repositories &amp; projects</span></div>
+        <div class="stat"><b data-count="16">0</b><span>Technologies</span></div>
+        <div class="stat"><b data-count="3">0</b><span>Core domains</span></div>
+        <div class="stat"><b>1</b><span>Live deployed app</span></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">What I've built and shipped so far.</p>
+
+      <article class="featured">
+        <div class="feat-body">
+          <div class="tag">⭐ Featured Project · Team Project</div>
+          <h3>Quizmania: Notes-to-Quiz Generator</h3>
+          <p>
+            An education web app that turns your study notes into ready-to-attempt quizzes using AI, so students can revise faster and test themselves instantly. Built with teammates Darshan H Naik and Siddanagouda under the guidance of Prof. G C Sathish.
+          </p>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Express</span><span class="chip">Firebase</span><span class="chip">Gemini AI</span><span class="chip">Vercel</span>
+          </div>
+          <div class="cta" style="margin-top:0">
+            <a class="btn" href="https://quizmanialeage.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a class="btn ghost" href="https://github.com/ShashankSPR21-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <div class="feat-visual">
+          <div class="quiz-mock">
+            <div class="meta"><span>Question 3 of 5</span><span>⏱ 00:42</span></div>
+            <div class="bar"><i></i></div>
+            <div class="q">Which layer handles routing in an Express app?</div>
+            <div class="opt">A. Database</div>
+            <div class="opt right">B. Middleware &amp; Router ✓</div>
+            <div class="opt">C. Browser cache</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="tag">Activities 1 &amp; 2</div>
+            <h3>Hello World Repository</h3>
+            <p>Configured VS Code, Git and GitHub; built and pushed my foundational version-controlled repository.</p>
+            <div class="chips" style="margin:1rem 0 0"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div>
+          </div>
+          <a class="btn small" style="align-self:flex-start" href="https://github.com/ShashankSPR21-ai/hello-world" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="tag">Activity 3</div>
+            <h3>Pair Programming Collaboration</h3>
+            <p>Real-time collaborative coding, commit history inspection and collaboration logging using VS Code Live Share and GitLens.</p>
+            <div class="chips" style="margin:1rem 0 0"><span class="chip">Live Share</span><span class="chip">GitLens</span><span class="chip">Teamwork</span></div>
+          </div>
+          <a class="btn small ghost" style="align-self:flex-start" href="https://github.com/ShashankSPR21-ai" target="_blank" rel="noopener noreferrer">See my GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="tag">Activity 4</div>
+            <h3>LeetCode Solutions Repository</h3>
+            <p>Documented algorithmic problem-solving progress across arrays, strings and fundamental data structures.</p>
+            <div class="chips" style="margin:1rem 0 0"><span class="chip">DSA</span><span class="chip">Problem Solving</span></div>
+          </div>
+          <a class="btn small" style="align-self:flex-start" href="https://github.com/ShashankSPR21-ai/leetcode-solutions" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-sub">Tools and technologies I work with.</p>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3><em>&lt;/&gt;</em> Languages</h3>
+          <div class="badges"><span class="skill-badge">C</span><span class="skill-badge">C++</span><span class="skill-badge">Python</span><span class="skill-badge">Java</span><span class="skill-badge">JavaScript</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><em>🎨</em> Frontend</h3>
+          <div class="badges"><span class="skill-badge">HTML5</span><span class="skill-badge">CSS3</span><span class="skill-badge">React.js</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><em>⚙️</em> Backend</h3>
+          <div class="badges"><span class="skill-badge">Node.js</span><span class="skill-badge">Express</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><em>🗄️</em> Databases &amp; Cloud</h3>
+          <div class="badges"><span class="skill-badge">MySQL</span><span class="skill-badge">SQLite</span><span class="skill-badge">Firebase</span><span class="skill-badge">Supabase</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><em>🧰</em> Tools</h3>
+          <div class="badges"><span class="skill-badge">Git</span><span class="skill-badge">GitHub</span><span class="skill-badge">Visual Studio Code</span><span class="skill-badge">Vercel</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><em>🛡️</em> Learning</h3>
+          <div class="badges"><span class="skill-badge">Cybersecurity</span><span class="skill-badge">Ethical Hacking</span><span class="skill-badge">Blockchain</span><span class="skill-badge">IoT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODING PROFILES -->
+    <section id="profiles" class="reveal">
+      <h2 class="section-title">Coding Profiles</h2>
+      <p class="section-sub">Where I practice and sharpen my problem-solving.</p>
+      <div class="profiles">
+        <a class="profile" href="https://leetcode.com/u/shashankspr21-ai/" target="_blank" rel="noopener noreferrer">
+          <h3>⚡ LeetCode</h3><p>Data structures and algorithm practice.</p><span>Visit profile ↗</span>
+        </a>
+        <a class="profile" href="https://www.hackerrank.com/profile/shashushashank_1" target="_blank" rel="noopener noreferrer">
+          <h3>🟩 HackerRank</h3><p>Problem solving and skill challenges.</p><span>Visit profile ↗</span>
+        </a>
+        <a class="profile" href="https://github.com/ShashankSPR21-ai" target="_blank" rel="noopener noreferrer">
+          <h3>🐙 GitHub</h3><p>All my repositories and coursework code.</p><span>Visit profile ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- GOAL -->
+    <section id="goal" class="reveal">
+      <h2 class="section-title">Career Goal</h2>
+      <p class="section-sub">Where I'm headed.</p>
+      <div class="goal">
+        Become a full-stack web developer specializing in cybersecurity and ethical hacking, combining strong frontend and backend engineering with secure software design principles.
+        <div class="steps"><span>Build</span><span>Break</span><span>Secure</span><span>Repeat</span></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">Have an opportunity, project idea or just want to say hi? I'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:shashushashank.sp.21@gmail.com"><div class="ic">✉️</div><div><small>Email</small><b>shashushashank.sp.21@gmail.com</b></div></a>
+          <a class="contact-item" href="tel:+919945891297"><div class="ic">📞</div><div><small>Phone</small><b>+91 99458 91297</b></div></a>
+          <a class="contact-item" href="https://www.linkedin.com/in/shashank-poojar-bk-k" target="_blank" rel="noopener noreferrer"><div class="ic">💼</div><div><small>LinkedIn</small><b>Shashank Poojar B K</b></div></a>
+          <a class="contact-item" href="https://github.com/ShashankSPR21-ai" target="_blank" rel="noopener noreferrer"><div class="ic">🐙</div><div><small>GitHub</small><b>ShashankSPR21-ai</b></div></a>
+        </div>
+        <form id="contactForm">
+          <label>Your Name<input type="text" id="fname" required placeholder="John Doe" /></label>
+          <label>Your Email<input type="email" id="femail" required placeholder="you@example.com" /></label>
+          <label>Message<textarea id="fmsg" required placeholder="Hi Shashank, ..."></textarea></label>
+          <button class="btn" type="submit">Send Message →</button>
+          <small style="color:var(--muted)">Opens your email app with the message pre-filled.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Shashank Poojar B K &bull; B.Tech CSE (IoT, Cybersecurity &amp; Blockchain) &bull; REVA University</p>
+  </footer>
+
+  <button id="top" aria-label="Back to top">↑</button>
+
+  <script>
+    // Theme
+    const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+    try { const t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+    const syncIcon = () => themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️';
+    syncIcon();
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncIcon();
+    });
+
+    // Mobile menu
+    const menu = document.getElementById('menu');
+    document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+    // Typing effect
+    const words = ['Full-Stack Developer', 'Cybersecurity Enthusiast', 'Aspiring Ethical Hacker', 'Problem Solver'];
+    const typed = document.getElementById('typed');
+    let w = 0, c = 0, del = false;
+    (function tick() {
+      const word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
+      if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+      c += del ? -1 : 1;
+      setTimeout(tick, del ? 45 : 85);
+    })();
+
+    // Reveal on scroll + counters
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('show');
+        e.target.querySelectorAll('[data-count]').forEach(el => {
+          const target = +el.dataset.count; let n = 0;
+          const step = () => { n++; el.textContent = n + '+'; if (n < target) setTimeout(step, 700 / target); };
+          step();
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Scroll progress, back to top, active nav
+    const prog = document.getElementById('progress'), topBtn = document.getElementById('top');
+    const links = [...document.querySelectorAll('nav a.link')];
+    const secs = links.map(l => document.querySelector(l.getAttribute('href')));
+    addEventListener('scroll', () => {
+      const h = document.documentElement;
+      prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+      topBtn.classList.toggle('show', h.scrollTop > 500);
+      let idx = -1;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) idx = i; });
+      links.forEach((l, i) => l.classList.toggle('active', i === idx));
+    }, { passive: true });
+    topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Contact form -> mailto
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('fname').value, em = document.getElementById('femail').value, m = document.getElementById('fmsg').value;
+      const body = encodeURIComponent(m + '\n\nFrom: ' + n + ' (' + em + ')');
+      location.href = 'mailto:shashushashank.sp.21@gmail.com?subject=' + encodeURIComponent('Portfolio message from ' + n) + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
